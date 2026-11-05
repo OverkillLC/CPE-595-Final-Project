@@ -30,28 +30,3 @@ Errors: `400` unsupported language pair, `422` invalid input (empty, >2000 chars
 
 ### Adding a language
 Add the code to `LANGUAGES` and the model for each direction to `MODELS` in the notebook (e.g. `("en", "fr"): "Helsinki-NLP/opus-mt-en-fr"`) and in [backend/app/main.py](backend/app/main.py).
-
-### Deployment
-The deployable backend is [backend/app/main.py](backend/app/main.py) (same API as the notebook), packaged by
-[backend/Dockerfile](backend/Dockerfile) with runtime-only dependencies in `backend/requirements-prod.txt`.
-Plan: backend on **Render** (Docker web service, see [render.yaml](render.yaml)), React/Vite frontend on Render Static Site (or Vercel).
-
-Run locally (from `backend/`): `uvicorn app.main:app --port 8000`, or `docker build -t translation-api backend` then `docker run -p 10000:10000 translation-api`.
-
-Environment variables:
-| Variable | Default | Purpose |
-|---|---|---|
-| `ALLOWED_ORIGINS` | `*` | Comma-separated frontend origins allowed by CORS (set to the frontend URL in production) |
-| `MAX_LOADED_MODELS` | `0` (unlimited) | Max models kept in RAM; least-recently-used is evicted. `render.yaml` sets `1` |
-| `QUANTIZE` | `0` | `1` = int8 dynamic quantization on CPU (about 3x less RAM, slight quality cost). `render.yaml` sets `1` |
-| `PRELOAD_MODELS` | `0` | Load all models in the background at startup (needs plenty of RAM) |
-| `PORT` | `10000` in Docker | Port uvicorn listens on (Render sets it) |
-
-Steps (Render):
-1. Push the repo to GitHub. In Render: **New -> Blueprint**, select the repo; it reads `render.yaml` and builds `backend/Dockerfile` (model files are downloaded into the image at build time).
-2. Frontend: create a **Static Site** (root `frontend/`, build `npm run build`, publish `dist`) with env var `VITE_API_URL` set to the backend URL (`https://translation-api-xxxx.onrender.com`).
-3. On the backend service, set `ALLOWED_ORIGINS` to the frontend URL.
-4. Verify `/health`, `/languages` and a `/translate` call, then translate from the deployed frontend.
-
-Free-tier caveats: 512 MB RAM and a shared fractional CPU, so only one model is resident at a time (switching language pairs reloads a model, a few seconds) and translations are slow.
-The service also sleeps after 15 min idle with about a minute to wake. If you see out-of-memory restarts, upgrade the plan (Standard, 2 GB) and raise `MAX_LOADED_MODELS`.

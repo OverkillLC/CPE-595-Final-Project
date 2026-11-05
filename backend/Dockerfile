@@ -10,8 +10,10 @@ USER user
 WORKDIR /home/user/app
 ENV PATH=/home/user/.local/bin:$PATH
 
-COPY --chown=user requirements-prod.txt .
+COPY --chown=user backend/requirements-prod.txt .
 RUN pip install --user --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-prod.txt
+
+COPY --chown=user backend/app/ app/
 
 # Bake model files into the image (download only; nothing is loaded into RAM at build time).
 RUN python -c "from app.main import translator; translator.download()"

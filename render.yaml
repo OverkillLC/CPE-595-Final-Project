@@ -2,7 +2,7 @@ services:
   - type: web
     name: translation-api
     runtime: docker
-    dockerContext: ./backend
+    dockerContext: .
     dockerfilePath: ./backend/Dockerfile
     plan: free # 512 MB RAM;
     healthCheckPath: /health
