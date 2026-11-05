@@ -1,0 +1,11 @@
+torch
+transformers
+sentencepiece
+sacremoses
+fastapi
+uvicorn
+requests
+sacrebleu
+ipykernel
+nbformat
+nbconvert

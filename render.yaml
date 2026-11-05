@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: translation-api
+    runtime: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    plan: free # 512 MB RAM;
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false # set in the Render dashboard to your frontend URL
+      - key: MAX_LOADED_MODELS
+        value: "1"
+      - key: QUANTIZE
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
