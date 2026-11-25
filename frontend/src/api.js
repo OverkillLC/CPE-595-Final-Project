@@ -9,14 +9,17 @@ async function request(path, options = {}) {
   try {
     const res = await fetch(`${API_URL}${path}`, { ...options, signal: controller.signal });
     if (!res.ok) {
+      console.log(`Request failed (${res.status})`);
       throw new Error(await errorMessage(res));
     }
     return await res.json();
   } catch (err) {
     if (err.name === "AbortError") {
+      console.log("Request timed out");
       throw new Error("The request timed out. The server may still be starting up; please try again.");
     }
     if (err instanceof TypeError) {
+      console.log("Could not reach the translation API");
       throw new Error("Could not reach the translation API. Check your connection or try again shortly.");
     }
     throw err;
