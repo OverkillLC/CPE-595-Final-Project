@@ -29,4 +29,16 @@ Example response: `{"source": "en", "target": "es", "model": "Helsinki-NLP/opus-
 Errors: `400` unsupported language pair, `422` invalid input (empty, >2000 chars per text, >32 texts, or both/neither of `text`/`texts`).
 
 ### Adding a language
-Add the code to `LANGUAGES` and the model for each direction to `MODELS` in the notebook (e.g. `("en", "fr"): "Helsinki-NLP/opus-mt-en-fr"`) and in [backend/app/main.py](backend/app/main.py).
+Add the code to `LANGUAGES` and the model for each direction to `MODELS` in the notebook (e.g. `("en", "fr"): "Helsinki-NLP/opus-mt-en-fr"`) and in [backend/app/main.py](backend/app/main.py). The frontend picks up new languages and pairs automatically from `/languages`.
+
+## Frontend (React + Vite)
+
+[frontend/](frontend) is a React app that calls the API: choose source/target languages (only supported pairs are offered), swap them, translate up to 2000 characters, and copy the result. Requires Node 18+.
+
+```powershell
+cd frontend
+copy .env.example .env      # VITE_API_URL, defaults to http://127.0.0.1:8000
+npm install
+npm run dev                 # http://localhost:5173
+```
+Start the API first (the notebook, or `uvicorn app.main:app` from `backend/`).

@@ -15,3 +15,19 @@ services:
         value: "1"
       - key: OMP_NUM_THREADS
         value: "1"
+
+  - type: web
+    name: translation-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_URL
+        sync: false # set in the Render dashboard to the translation-api URL, e.g. https://translation-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
