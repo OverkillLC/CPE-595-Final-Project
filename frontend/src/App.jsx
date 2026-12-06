@@ -112,8 +112,7 @@ export default function App() {
       <main>
       <div hidden={page !== "translate"}>
       <header className="page-header">
-        <h1>MT Translator</h1>
-        <p>English · Spanish · Italian, powered by MarianMT models.</p>
+        <h1>Translator</h1>
       </header>
 
       <form onSubmit={onSubmit}>
