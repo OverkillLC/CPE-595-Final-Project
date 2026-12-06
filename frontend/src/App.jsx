@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getLanguages, translate } from "./api.js";
+import authorPhoto from "../images/me.jpg";
 
 const MAX_CHARS = 2000;
 
@@ -16,6 +17,7 @@ const FALLBACK = {
 };
 
 export default function App() {
+  const [page, setPage] = useState(() => window.location.hash === "#about" ? "about" : "translate");
   const [meta, setMeta] = useState(FALLBACK);
   const [source, setSource] = useState("en");
   const [target, setTarget] = useState("es");
@@ -24,6 +26,15 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    function updatePage() {
+      setPage(window.location.hash === "#about" ? "about" : "translate");
+    }
+    window.addEventListener("hashchange", updatePage);
+    updatePage();
+    return () => window.removeEventListener("hashchange", updatePage);
+  }, []);
 
   useEffect(() => {
     getLanguages()
@@ -93,9 +104,15 @@ export default function App() {
   }
 
   return (
-    <main className="app">
-      <header>
-        <h1>Translator</h1>
+    <div className="app">
+      <nav className="navigation" aria-label="Main navigation">
+        <a href="#translate" aria-current={page === "translate" ? "page" : undefined}>Translate</a>
+        <a href="#about" aria-current={page === "about" ? "page" : undefined}>About</a>
+      </nav>
+      <main>
+      <div hidden={page !== "translate"}>
+      <header className="page-header">
+        <h1>MT Translator</h1>
         <p>English · Spanish · Italian, powered by MarianMT models.</p>
       </header>
 
@@ -170,6 +187,21 @@ export default function App() {
           {loading ? "Translating…" : "Translate"}
         </button>
       </form>
-    </main>
+      </div>
+      <section hidden={page !== "about"} aria-labelledby="about-title">
+        <header className="page-header">
+          <h1 id="about-title">About</h1>
+        </header>
+        <div className="about-content">
+          <img className="author-photo" src={authorPhoto} alt="Portrait of Jeffrey Busold" />
+          <p>This application was developed by Jeffrey Busold as a final project for CPE 595 - Applied Machine Learning.
+            Jeffrey is an Associate Application Developer at Automatic Data Processing (ADP), Inc., and a graduate student pursuing
+            a master's degree in Computer Science. <br /> The application serves as a demonstration of translation using machine learning,
+            and how it can be used to bridge language barriers.
+          </p>
+        </div>
+      </section>
+      </main>
+    </div>
   );
 }

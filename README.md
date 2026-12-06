@@ -42,3 +42,5 @@ npm install
 npm run dev                 # http://localhost:5173
 ```
 Start the API first (the notebook, or `uvicorn app.main:app` from `backend/`).
+
+Run frontend tests with `npm test` from `frontend/`. The tests mock API responses, so the backend and models are not required.
