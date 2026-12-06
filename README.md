@@ -1,6 +1,11 @@
 # CPE-595-Final-Project
 Final course project for CPE-595 Applied Machine Learning
 
+## Deployment Links
+
+**Backend API** - https://cpe-595-final-project.onrender.com
+**Frontend** - https://cpe-595-final-project-43ka.onrender.com
+
 ## Machine translation API (English, Spanish, Italian)
 
 [translation_api.ipynb](backend/translation_api.ipynb) contains a FastAPI backend that serves Hugging Face
